@@ -1,0 +1,17 @@
+/lean/.lake/
+/lean/build/
+/build/
+/tools/
+/results/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/double.log
+/axioms.local
+/statements.local

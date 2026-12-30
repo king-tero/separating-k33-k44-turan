@@ -1,0 +1,3 @@
+{"q": 2, "rows": 5, "forms": 5, "common_core_hist": {"3": 10}, "mixed_K44": false, "added_degree": {"4": 5}, "core_degree": {"4": 5}}
+{"q": 4, "rows": 51, "forms": 51, "common_core_hist": {"0": 51, "5": 1224}, "mixed_K44": false, "added_degree": {"16": 51}, "core_degree": {"16": 51}}
+{"q": 8, "rows": 455, "forms": 455, "common_core_hist": {"0": 1365, "9": 101920}, "mixed_K44": false, "added_degree": {"64": 455}, "core_degree": {"64": 455}}

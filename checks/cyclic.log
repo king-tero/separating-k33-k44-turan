@@ -1,0 +1,4 @@
+{"q": 2, "n": 5, "poly": 19, "inter": 4, "quartets": 0, "vertices": 6, "edges": 14, "with_matching": 14}
+{"q": 4, "n": 51, "poly": 285, "inter": 0, "quartets": 48, "vertices": 65, "edges": 632, "with_matching": 639}
+{"q": 8, "n": 455, "poly": 4179, "inter": 16, "quartets": 4224, "vertices": 570, "edges": 21920, "with_matching": 21977}
+{"q": 16, "n": 3855, "poly": 65581, "inter": 0, "quartets": 308224, "vertices": 4820, "edges": 740480, "with_matching": 740962}

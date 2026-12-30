@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these results."
+type: software
+title: "Separating the Turán numbers of K(3,3) and K(4,4)"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+version: "1.0.0"
+date-released: 2026-12-30
+repository-code: "https://github.com/king-tero/separating-k33-k44-turan"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Separating the Turán numbers of K(3,3) and K(4,4)"
+  url: "https://github.com/king-tero/separating-k33-k44-turan"
+  year: 2026
+  month: 12

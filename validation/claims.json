@@ -1,0 +1,125 @@
+[
+  {
+    "key": "two_systems",
+    "declaration": "Separation.two_systems",
+    "statement": "Theorem 2. For q = 2^m, m ≥ 1, there is a symmetric zero-diagonal M by M matrix C of degree q² and a permutation π with C free of 3 by 3 all-one submatrices and [C, πC] free of 4 by 4 all-one submatrices.",
+    "quote": "Let $q=2^m$ with $m\\ge1$ and $M=(q-1)(q^2+1)$. There is a symmetric\nzero-diagonal $M\\times M$ matrix $C$ with entries in $\\{0,1\\}$ and\nrow sum $q^2$, and a row permutation $\\pi$, such that $C$ has no\nall-one $3\\times3$ submatrix and\n\\[\n                 [\\,C\\ \\ \\pi C\\,]\n\\]\nhas no all-one $4\\times4$ submatrix.",
+    "dependencies": [],
+    "assumptions": [
+      "M = (q−1)(q²+1) throughout. The proof uses coordinates over the base field. The particular tower and power map of the article are not required."
+    ]
+  },
+  {
+    "key": "finite_bound",
+    "declaration": "Separation.finite_bound",
+    "statement": "For q = 2^m, m ≥ 1, and every integer 0 ≤ r ≤ M, twice ex(M+r,K₄,₄) is at least (M+2r)q² + 2⌊r/2⌋, including the additional matching.",
+    "quote": "For $q=2^m$, $m\\ge1$, $M=(q-1)(q^2+1)$ and every integer\n$0\\le r\\le M$,\n\\[\n            \\ex(M+r,\\ko)\\ \\ge\\\n            \\left(\\frac M2+r\\right)q^2+\\left\\lfloor\\frac r2\\right\\rfloor .",
+    "dependencies": [
+      "two_systems"
+    ],
+    "assumptions": []
+  },
+  {
+    "key": "coefficient",
+    "declaration": "Separation.separation_subsequence",
+    "statement": "There is a sequence of orders n tending to infinity on which ex(n,K₄,₄) ≥ γ n^(5/3), where γ = (432/3125)^(1/3).",
+    "quote": "\\limsup_{n\\to\\infty}\\frac{\\ex(n,\\ko)}{n^{5/3}}\n \\ \\ge\\ \\sqrt[3]{\\frac{432}{3125}}=0.517064\\ldots\\,.",
+    "dependencies": [
+      "finite_bound"
+    ],
+    "assumptions": [
+      "The formal result is a quantified subsequence inequality. The explicit construction, convergence of its normalized edge count and optimization in the article explain the coefficient."
+    ]
+  },
+  {
+    "key": "ordinary_upper",
+    "declaration": "Separation.upper_bound",
+    "statement": "Upper side of equation (1). For every n, twice ex(n,K₃,₃) is at most n^(5/3)+2 n^(4/3)+n.",
+    "quote": "Füredi's upper bound~\\cite{F} give\n\\begin{equation}\\label{eq:class}\n \\ex(n,\\kt)=\\bigl(\\tfrac12+o(1)\\bigr)n^{5/3}.",
+    "dependencies": [],
+    "assumptions": [
+      "The theorem proves the upper estimate used in the comparison. Brown's lower bound in the equality is outside its scope."
+    ]
+  },
+  {
+    "key": "ordinary_ratio",
+    "declaration": "Separation.separation_ratio",
+    "statement": "For each real 0 ≤ c < 2γ and each L, some n ≥ L has c ex(n,K₃,₃) < ex(n,K₄,₄).",
+    "quote": "\\limsup_{n\\to\\infty}\\ex(n,\\ko)/\\ex(n,\\kt)\\ge 2\\ce",
+    "dependencies": [
+      "finite_bound",
+      "ordinary_upper"
+    ],
+    "assumptions": [
+      "Theorem 1, quantified without division. For n ≥ 2 even a single edge gives a positive denominator."
+    ]
+  },
+  {
+    "key": "strict_gain",
+    "declaration": "Separation.separation_1034",
+    "statement": "For every L, some n ≥ L has 1.034 ex(n,K₃,₃) < ex(n,K₄,₄).",
+    "quote": "$\\limsup_{n\\to\\infty}\\ex(n,\\ko)/\\ex(n,\\kt)\\ge 2\\ce>1.034$.",
+    "dependencies": [
+      "finite_bound",
+      "ordinary_upper"
+    ],
+    "assumptions": [
+      "The strict comparison uses Separation.separation_coefficient_gap and the same cofinal estimate as Separation.separation_ratio."
+    ]
+  },
+  {
+    "key": "interval_gain",
+    "declaration": "Separation.interval_gain",
+    "statement": "For q = 2^m, m ≥ 1, and 9M ≤ 8n ≤ 11M, ex(n,K₄,₄) > 0.51 n^(5/3).",
+    "quote": "For every power of two $q\\ge2$, $\\ex(n,\\ko)>0.51n^{5/3}$ for every integer\n$9M/8\\le n\\le11M/8$.",
+    "dependencies": [
+      "finite_bound"
+    ],
+    "assumptions": []
+  },
+  {
+    "key": "square_bound",
+    "declaration": "Separation.rectangular_subsequence",
+    "statement": "Along a sequence of orders tending to infinity, z₄(n,n) ≥ 2γ n^(5/3).",
+    "quote": "\\limsup_{n\\to\\infty}\\frac{z_4(n,n)}{n^{5/3}}\\ge2\\ce",
+    "dependencies": [
+      "coefficient"
+    ],
+    "assumptions": [
+      "The quantified subsequence assertion uses the adjacency matrix of a simple graph."
+    ]
+  },
+  {
+    "key": "rectangular_bound",
+    "declaration": "Separation.Z4_rect",
+    "statement": "For q = 2^m, m ≥ 1, and 0 ≤ a ≤ M, z₄(a,2M) ≥ 2aq².",
+    "quote": "z_4(a,2M)\\ge2aq^2\\quad(1\\le a\\le M).",
+    "dependencies": [
+      "two_systems"
+    ],
+    "assumptions": []
+  },
+  {
+    "key": "rectangular_upper",
+    "declaration": "Separation.Z3_upper",
+    "statement": "For natural numbers a,b, z₃(a,b) ≤ a b^(2/3) + 2 b^(4/3) + a.",
+    "quote": "z_3(a,b)\\le a b^{2/3}+3b^{4/3}+3a.",
+    "dependencies": [],
+    "assumptions": [
+      "A direct proof gives slightly smaller lower-order terms than the displayed citation in the paper."
+    ]
+  },
+  {
+    "key": "rectangular_ratio",
+    "declaration": "Separation.rectangular_comparison_powers",
+    "statement": "For every real c < 2^(1/3), c z₃(M,2M) < z₄(M,2M) for all sufficiently large m with q = 2^m.",
+    "quote": "\\liminf_{m\\to\\infty}\\frac{z_4(M,2M)}{z_3(M,2M)}\\ge 2^{1/3},\n \\qquad q=2^m.",
+    "dependencies": [
+      "rectangular_bound",
+      "rectangular_upper"
+    ],
+    "assumptions": [
+      "The formal statement avoids division. The denominator is positive for m ≥ 1 by the matrix with a single one."
+    ]
+  }
+]

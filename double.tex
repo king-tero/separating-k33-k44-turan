@@ -1,0 +1,509 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,62,94}
+\definecolor{link}{RGB}{11,83,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
+            bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\hypersetup{pdftitle={Separating the Turán numbers of K(3,3) and K(4,4)},pdfauthor={Bernardo Quintero}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Separating the Turán numbers of $\kt$ and $\ko$}
+\fancyhead[R]{\small\color{ink}Bernardo Quintero}
+\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Separating the Turán numbers of $K_{3,3}$ and $K_{4,4}$}
+\author{Bernardo Quintero\quad
+  \href{https://orcid.org/0009-0001-4667-150X}{\small ORCID 0009-0001-4667-150X}}
+\date{\small 30 December 2026}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ex}{ex}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\ce}{\gamma}
+\newcommand{\ko}{K_{4,4}}
+\newcommand{\kt}{K_{3,3}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+The classical lower bound for the Turán number of $\ko$ comes from
+graphs that already exclude $\kt$. We construct $\ko$-free graphs
+with a fixed positive proportion more edges than any $\kt$-free graph
+of the same order, for infinitely many orders. Specifically,
+\[
+ \limsup_{n\to\infty}\frac{\ex(n,\ko)}{n^{5/3}}
+ \ \ge\ \sqrt[3]{\frac{432}{3125}}=0.517064\ldots\,.
+\]
+We put two systems of neighbourhoods on the affine cone over an
+elliptic quadric in characteristic two. Each excludes $\kt$ on its
+own. In the only nontrivial mixed case, the four conditions reduce
+to two linearly independent binary quartics. This improves the
+classical coefficient at exponent $5/3$. Whether the exponent can
+be increased remains open.
+\end{abstract}
+
+\section{How much does a fourth vertex buy?}
+
+Write $\ex(n,H)$ for the maximum number of edges in a simple graph
+on $n$ vertices containing no copy of $H$. Brown's construction~\cite{B}
+and Füredi's upper bound~\cite{F} give
+\begin{equation}\label{eq:class}
+ \ex(n,\kt)=\bigl(\tfrac12+o(1)\bigr)n^{5/3}.
+\end{equation}
+See also Füredi and Simonovits~\cite[Section~3.5]{FS}.
+Every $\kt$-free graph is $\ko$-free. This gives the familiar
+lower bound for $\ex(n,\ko)$, recorded for example by Ball
+and Pepe~\cite[Section~1]{BP}. Can one gain a fixed proportion of the
+edges by allowing $\kt$?
+
+\begin{thm}\label{th:main}
+There is an explicit sequence of $\ko$-free graphs of orders
+$n\to\infty$ with $(\ce+o(1))n^{5/3}$ edges, where
+\[
+ \ce=\frac{3/4}{(5/4)^{5/3}}.
+\]
+In particular,
+$\limsup_{n\to\infty}\ex(n,\ko)/\ex(n,\kt)\ge 2\ce>1.034$.
+\end{thm}
+
+The Kővári--Sós--Turán bound~\cite{KST} gives
+$\ex(n,\ko)=O(n^{7/4})$. Even the question whether
+$\ex(n,\ko)/n^{5/3}$ tends to infinity remains open.
+The improvement here concerns the leading coefficient in a lower
+bound, along a sequence. In comparison, the improvement over Brown
+in the projective norm graph of Alon, Rónyai and Szabó~\cite[Theorem~1]{ARS}
+concerns the lower-order term for $\kt$. Their quotient graphs
+$H_r(q,3)$ exclude $K_{3,2r^2+1}$~\cite{ARS}. For $r\ge2$ this
+guarantee alone does not exclude $\ko$.
+
+The starting point is a regular $\kt$-free graph on roughly $q^3$
+vertices, of degree $q^2$. Call these vertices the core. A new vertex
+with $q^2$ neighbours in the core contributes as many edges as its
+degree, whereas each edge of the core was counted twice in the degree
+sum. This pays for the increase in the number of vertices, provided
+we can keep adding such vertices without creating a $\ko$.
+
+Copying the old neighbourhoods would fail. Two core vertices with
+four common neighbours, together with their two copies, would
+already give the forbidden graph. Instead we use a permutation of
+the rows of the adjacency matrix that keeps the two systems of
+neighbourhoods apart in the following sense.
+
+\begin{thm}\label{th:matrix}
+Let $q=2^m$ with $m\ge1$ and $M=(q-1)(q^2+1)$. There is a symmetric
+zero-diagonal $M\times M$ matrix $C$ with entries in $\{0,1\}$ and
+row sum $q^2$, and a row permutation $\pi$, such that $C$ has no
+all-one $3\times3$ submatrix and
+\[
+                 [\,C\ \ \pi C\,]
+\]
+has no all-one $4\times4$ submatrix.
+\end{thm}
+
+Section~\ref{sec:systems} constructs both systems. A single power
+map relates them. Section~\ref{sec:mixed} proves Theorem~\ref{th:matrix}
+by parametrising the common neighbours of two core vertices.
+Section~\ref{sec:count} derives Theorem~\ref{th:main} and gives
+balanced and rectangular bipartite bounds.
+
+\section{Two tests on the same cone}\label{sec:systems}
+
+Let $q=2^m$ with $m\ge1$, and write
+\[
+ k=\F_q\ \subset\ E=\F_{q^2}\ \subset\ F=\F_{q^4}.
+\]
+We view $F$ as a four-dimensional space over $k$ and also as a
+plane over $E$. Write $\bar z=z^q$ for conjugation in $E$ and
+$\Nm(z)=z\bar z$ for its norm to $k$. For $A,X\in F$ put
+\[
+ L_A(X)=\Tr_{F/E}(A^{q^2}X),\qquad
+ B(A,X)=\Tr_{E/k} L_A(X)=\Tr_{F/k}(A^{q^2}X).
+\]
+The first test will ask for the trace of $L_A(X)$ to equal one,
+the second for its norm to equal one. Both tests are symmetric in
+$A,X$, since $L_A(X)=A^{q^2}X+AX^{q^2}$.
+
+\subsection{The vertex set}
+
+The alternating form $B$ is the polar form of
+\[
+ Q(X)=\Tr_{E/k}(X^{q^2+1}).
+\]
+Indeed $Q(A+X)=Q(A)+Q(X)+B(A,X)$. The trace pairing of a finite
+field extension is nondegenerate, so $B$ is nondegenerate. Let
+\[
+ U=\{X\in F^*:Q(X)=0\}.
+\]
+In characteristic two, the kernel of $\Tr_{E/k}$ is $k$. Thus $U$
+is the inverse image of $k^*$ under the norm $F^*\to E^*$, a
+multiplicative group of order $M=(q^2+1)(q-1)$. A \emph{direction}
+means a one-dimensional $k$-subspace. We call a vector null if $Q$
+vanishes on it.
+
+\begin{lem}\label{lem:cone}
+Each one-dimensional $E$-subspace of $F$ contains exactly one null
+direction. Two nonzero null vectors orthogonal under $B$ have the
+same direction.
+\end{lem}
+
+\begin{proof}
+For $D\ne0$ and $\lambda\in E$ the norm of $\lambda D$ to $E$ is
+$\lambda^2D^{q^2+1}$. Squaring permutes both $E$ and $k$, so the
+nonzero solutions of $\lambda^2D^{q^2+1}\in k^*$ form one coset of
+$k^*$ in $E^*$.
+
+Suppose $X,Y\in U$ and $B(Y,X)=0$. The element $z=X/Y$ has norm
+$z^{q^2+1}\in k^*$ to $E$. Its trace $z+z^{q^2}$ to $E$ also lies
+in $k$, since $Y^{q^2+1}(z+z^{q^2})=L_Y(X)\in k$.
+It follows that $z$ satisfies a quadratic over $k$, so $z\in E$.
+Now $z^2=z^{q^2+1}\in k$, whence $z\in k$.
+\end{proof}
+
+\subsection{Trace and norm}
+
+Take rows and columns indexed by $U$. Define two matrices by
+\begin{equation}\label{eq:tests}
+ C_{X,A}=\mathbf 1_{\{B(A,X)=1\}},\qquad
+ C'_{X,A}=\mathbf 1_{\{\Nm(L_A(X))=1\}}.
+\end{equation}
+In particular $C$ has zero diagonal. There are $q^2+1$ null
+directions. For a fixed $A\in U$, the trace test selects one
+vector from each of the $q^2$ directions other than that of $A$,
+by Lemma~\ref{lem:cone}. This proves the degree assertion.
+
+\begin{lem}\label{lem:pure}
+The matrix $C$ has no all-one $3\times3$ submatrix. The matrix $C'$
+is obtained from $C$ by permuting its rows and columns.
+\end{lem}
+
+\begin{proof}
+Two trace columns with distinct proportional labels $A,A'$ have
+no common row, since both right-hand sides equal one. Three labels in
+different directions are linearly independent over $k$. Indeed,
+for two of them $A,A'$ we have
+$Q(aA+bA')=abB(A,A')$, which is nonzero if $a,b\in k^*$.
+
+The three equations $B(A_i,X)=1$ therefore cut out an affine line
+$X_0+tY$ with $Y\ne0$. The restriction of $Q$ is a polynomial
+of degree at most two. If it vanished identically, $X_0$ and $Y$
+would be orthogonal null vectors, and hence proportional. This is
+impossible since $B(A_1,X_0)=1$ and $B(A_1,Y)=0$. Thus at most
+two points on the line belong to $U$.
+
+For the second assertion, expanding the product gives the identity
+\begin{equation}\label{eq:power}
+ \Nm(\Tr_{F/E} Z)=(Z+Z^{q^2})(Z^q+Z^{q^3})
+                  =\Tr_{F/k}(Z^{q+1}).
+\end{equation}
+As $q$ is even, $q+1$ is coprime to both $q-1$ and $q^2+1$.
+Consequently $\phi(X)=X^{q+1}$ permutes $U$ and
+$C'_{X,A}=C_{\phi(X),\phi(A)}$.
+\end{proof}
+
+Set $(\pi C)_{X,A}=C_{\phi(X),A}$. This is $C'$ with its columns
+reordered, so it has the same row sums and forbidden submatrices.
+
+The norm test alone has a classical description. Let
+$H=\ker(\Nm:E^*\to k^*)$. As $|H|=q+1$ is coprime to $M$, the
+elements of $U$ represent the $H$-orbits on $F^*$ exactly once.
+In dual $E$-bases the nondegenerate pairing $L_A(X)$ is a dot
+product. Thus, up to separate relabellings, $C'$ is the incidence
+matrix of Füredi's quotient construction~\cite{FQ} with subgroup $H$,
+as used by Livinsky~\cite[Section~2]{L} for $\kt$, before any
+deletion of loops. The point here is how this matrix and $C$ fit
+together on the same rows.
+
+\section{Four common rows would force proportionality}\label{sec:mixed}
+
+A set of four columns of $[\,C\ \ C'\,]$ containing three of one
+kind cannot have four common rows, by Lemma~\ref{lem:pure}. Fix
+two trace columns with distinct labels $A,A'$ and two norm columns
+with distinct labels $J,J'$. We show that they have at most three
+common rows. Labels belonging to different systems may coincide.
+
+\subsection{The conic for the two trace columns}
+
+We may assume that $A,A'$ are not proportional. Put
+\[
+ D=A+A',\qquad h=Q(D)=B(A,A')\ne0,\qquad P(X)=B(A,X).
+\]
+Both trace equations hold precisely when
+\begin{equation}\label{eq:trace}
+             X\in H=D^\perp,\qquad P(X)=1,
+\end{equation}
+where orthogonality refers to $B$. The common rows are therefore
+the null directions of $H$ on which $P$ is nonzero, each scaled
+to have $P=1$. We choose coordinates that make one of the
+linear forms a square on this conic.
+
+Let $w=L_D$. Then $H=\{X:w(X)\in k\}$ and $\ker w=ED$,
+since $w$ is a nonzero $E$-linear form vanishing on $D$.
+Choose $T\in U\cap ED$ using Lemma~\ref{lem:cone}. We have
+\begin{equation}\label{eq:PT}
+                          P(T)\ne0.
+\end{equation}
+Otherwise $T$ would be orthogonal to both $A$ and $A'$, forcing
+them into the same direction.
+
+The radical of $B$ on $H$ is $kD$ by nondegeneracy on $F$.
+Since $T$ is null and $Q(D)\ne0$, we have $T\notin kD$.
+We can therefore choose $R\in H$ with $B(T,R)=h$. Adding $(Q(R)/h)T$ to $R$
+preserves this pairing and makes $Q(R)=0$. The vectors $T,D$
+span $ED$ over $k$, and $R\notin ED$ since $B(T,ED)=0$.
+In the basis $T,D,R$ of $H$ we obtain
+\[
+              Q(xT+yD+zR)=h(xz+y^2).
+\]
+Thus the null directions in $H$ are parametrised without repetition
+by
+\begin{equation}\label{eq:param}
+ X(s,t)=s^2T+stD+t^2R,\qquad (s:t)\in\PP^1(k).
+\end{equation}
+Indeed, if $x\ne0$ we may set $x=1$ and $z=y^2$, and $x=0$ gives
+the remaining point. On this conic $w(X(s,t))=w(R)t^2$ with
+$w(R)\in k^*$. This double zero will separate two of the
+coefficients of a quartic.
+
+\subsection{The two norm columns}
+
+Choose an $E$-linear form $u$ such that $(w,u)$ is an $E$-coordinate
+system on $F$. In the rest of the proof the same letters $w,u,P$
+denote the binary quadratics obtained by substituting
+\eqref{eq:param}. A bar on a polynomial acts on its coefficients
+alone. Thus $f\bar f$ evaluated on $k^2$ gives the norm of the value
+of $f$. We work with formal polynomials, including when $q$ is small.
+
+\begin{lem}\label{lem:basis}
+The following five binary quartics form a basis over $E$:
+\begin{equation}\label{eq:basis}
+               w^2,\quad wu,\quad w\bar u,\quad u\bar u,\quad P^2.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The restriction of $u$ to $ED$ is an isomorphism onto $E$.
+Consequently $a=u(T)$ and $b=u(D)$ are linearly independent over
+$k$. The coefficient of $s^3t$ in $u\bar u$ is
+\[
+                a\bar b+b\bar a\ne0,
+\]
+since equality would give $a/b\in k$. The same expression is
+the determinant of the coefficients of $s^2,st$ in $u,\bar u$,
+as we are in characteristic two. Together with $w=w(R)t^2$,
+these two quadratics therefore form a basis of binary quadratics.
+
+It follows that the first three forms in \eqref{eq:basis} span
+all quartics divisible by $t^2$. Modulo this space only the
+coefficients of $s^4$ and $s^3t$ matter. In $P^2$ they are
+$P(T)^2\ne0$ and zero, respectively. In $u\bar u$ the second is
+nonzero, as just seen. This proves independence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:matrix}]
+For a parameter pair with $P\ne0$, the common row of the trace
+columns is $X(s,t)/P(s,t)$. The norm test for $J$ on this row
+becomes the vanishing of the binary quartic
+\[
+                    f_J=L_J\overline{L_J}-P^2,
+\]
+where $L_J$ too is evaluated at $X(s,t)$. Write
+$L_J=\alpha w+\beta u$ as linear forms on $F$. Since $\bar w=w$
+on the parametrised conic, in the basis
+\eqref{eq:basis} the coefficient vector of $f_J$ is
+\begin{equation}\label{eq:coeff}
+       \bigl(\Nm(\alpha),\,\bar\alpha\beta,\,
+             \alpha\bar\beta,\,\Nm(\beta),\,-1\bigr).
+\end{equation}
+In particular $f_J$ is nonzero. If $f_J$ and $f_{J'}$ were
+proportional, the last coordinate would make them equal.
+The first four coordinates then determine $L_J$ up to a scalar
+of norm one. Indeed, if $\beta\ne0$, the third coordinate divided
+by the fourth gives $\alpha/\beta$, and the fourth determines
+$\beta$ up to such a scalar. If $\beta=0$, then $\alpha\ne0$
+since $L_J\ne0$, and the first coordinate suffices.
+
+The map $J\mapsto L_J$ is $E$-linear and injective by
+nondegeneracy of the trace pairing for $F/E$. Thus $J'=\lambda J$
+with $\lambda\in E^*$ and $\Nm(\lambda)=1$.
+But $\lambda=J'/J$ belongs to $U$ as well. Its order would
+divide both $q+1$ and $M$, so $J'=J$, a contradiction.
+
+Four distinct common rows would give four distinct common
+projective roots of $f_J,f_{J'}$. Both quartics would then be
+multiples of the product of the same linear factors, one for
+each root, including $t$ if $(1:0)$ occurs. The resulting
+proportionality contradicts \eqref{eq:coeff} for $J\ne J'$.
+\end{proof}
+
+\section{Counting edges}\label{sec:count}
+
+\begin{prop}\label{prop:finite}
+For $q=2^m$, $m\ge1$, $M=(q-1)(q^2+1)$ and every integer
+$0\le r\le M$,
+\[
+            \ex(M+r,\ko)\ \ge\
+            \left(\frac M2+r\right)q^2+\left\lfloor\frac r2\right\rfloor .
+\]
+\end{prop}
+
+\begin{proof}
+Use $C$ as the adjacency matrix of the core. Select any $r$
+columns of $\pi C$ and make each the neighbourhood in the core of
+a new vertex. Add a matching of size $\lfloor r/2\rfloor$ among
+the new vertices. This gives the stated edge count.
+
+If one side of a $\ko$ lies entirely in the core, its eight
+vertices give an all-one $4\times4$ submatrix in
+$[\,C\ \ \pi C\,]$. If both sides contain new vertices, each side
+contains exactly one of them since their induced graph is a
+matching together with at most one isolated vertex. The remaining
+six vertices give a $\kt$ in the core. Theorem~\ref{th:matrix}
+excludes both possibilities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $q=2^m$ and let $m\to\infty$. If $r/M\to x\in[0,1]$, then
+$q^2/M^{2/3}\to1$ and the number of edges just constructed divided
+by $(M+r)^{5/3}$ tends to
+\[
+       g(x)=\frac{1/2+x}{(1+x)^{5/3}},\qquad
+       g'(x)=\frac{1-4x}{6(1+x)^{8/3}}.
+\]
+The maximum is $g(1/4)=\ce$ and $\ce^3=432/3125>1/8$.
+In fact the coefficient $\ce$ is attained or exceeded at every
+order $5s$ with $s=(M+1)/4$ and $q\ge4$. Here $s$ is an integer
+since $M+1=q(q^2-q+1)$. Take $r=s+1$ so $M+r=5s$.
+As $4s\le q^3$, the edge count is at least
+$3s q^2\ge 3s(4s)^{2/3}=\ce(5s)^{5/3}$.
+Equation~\eqref{eq:class} gives the comparison with $\kt$.
+\end{proof}
+
+There are whole intervals of orders with a gain. For example,
+$g(1/8)$ and $g(3/8)$ both exceed $0.51$, and $q^2>M^{2/3}$.
+For every power of two $q\ge2$, $\ex(n,\ko)>0.51n^{5/3}$ for every integer
+$9M/8\le n\le11M/8$. The ratio of successive values of $M$ tends
+to eight, so these intervals leave gaps.
+
+\subsection{Bipartite bounds}
+
+Write $z_j(a,b)$ for the maximum number of ones in an $a\times b$
+matrix with no all-one $j\times j$ submatrix. Füredi's bound
+\cite{F}, in the form of \cite[eq.~(5)]{N} with the two parts
+interchanged, gives
+\begin{equation}\label{eq:furedi}
+ z_3(a,b)\le a b^{2/3}+3b^{4/3}+3a.
+\end{equation}
+
+\begin{cor}\label{cor:rect}
+With $M$ as in Proposition~\ref{prop:finite},
+\[
+ \limsup_{n\to\infty}\frac{z_4(n,n)}{n^{5/3}}\ge2\ce,\qquad
+ z_4(a,2M)\ge2aq^2\quad(1\le a\le M).
+\]
+In particular
+\[
+ \liminf_{m\to\infty}\frac{z_4(M,2M)}{z_3(M,2M)}\ge 2^{1/3},
+ \qquad q=2^m.
+\]
+\end{cor}
+
+\begin{proof}
+Use the adjacency matrix of each graph in Theorem~\ref{th:main}.
+It has two ones per edge. An all-one square cannot have a label in
+common between its rows and columns because the diagonal is zero.
+This proves the balanced bound. For the rectangle, take any $a$
+rows of $[\,C\ \ \pi C\,]$. Each row contains $2q^2$ ones. The last
+assertion follows from \eqref{eq:furedi} and $M\sim q^3$.
+\end{proof}
+
+\paragraph{Two questions.}
+Can one obtain a constant larger than $1/2$ for all sufficiently
+large orders? The use of characteristic two above is substantial.
+It makes the power map a permutation and gives the double zero
+in the conic parametrisation. A second question is whether a
+different permutation of the same core could support a third
+system of neighbourhoods, still with no all-one $4\times4$
+submatrix. With three systems one would also have to control
+four columns distributed as $2+1+1$.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4.34.1 project proves Theorem~\ref{th:matrix}
+in coordinates over the base field. It also proves
+Proposition~\ref{prop:finite}, the subsequence and comparison bounds
+of Theorem~\ref{th:main} and the bipartite bounds of
+Corollary~\ref{cor:rect}. The comparison uses a direct proof of
+the upper estimate for $\kt$. The supplement explains how the
+coordinate argument differs from the field tower used here.
+
+\paragraph{Disclosure.}
+AI assisted with the construction, the proofs, their formalisation,
+the finite checks and the exposition.
+
+\begin{thebibliography}{ARS}
+\bibitem[ARS]{ARS}
+N.~Alon, L.~Rónyai and T.~Szabó,
+Norm-graphs: variations and applications,
+\emph{J. Combin. Theory Ser. B} \textbf{76} (1999), 280--290.
+\printdoi{10.1006/jctb.1999.1906}.
+
+\bibitem[BP]{BP}
+S.~Ball and V.~Pepe,
+Asymptotic improvements to the lower bound of certain bipartite
+Turán numbers,
+\emph{Combin. Probab. Comput.} \textbf{21} (2012), 323--329.
+\printdoi{10.1017/S0963548311000423}.
+\href{https://web.mat.upc.edu/simeon.michael.ball/nokayfivefive.pdf}{Author manuscript}, p.~2.
+
+\bibitem[B]{B}
+W.~G.~Brown, On graphs that do not contain a Thomsen graph,
+\emph{Canad. Math. Bull.} \textbf{9} (1966), 281--285.
+\printdoi{10.4153/CMB-1966-036-2}.
+
+\bibitem[F]{F}
+Z.~Füredi, An upper bound on Zarankiewicz' problem,
+\emph{Combin. Probab. Comput.} \textbf{5} (1996), 29--33.
+\printdoi{10.1017/S0963548300001814}.
+
+\bibitem[FQ]{FQ}
+Z.~Füredi, New asymptotics for bipartite Turán numbers,
+\emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+\printdoi{10.1006/jcta.1996.0067}.
+
+\bibitem[FS]{FS}
+Z.~Füredi and M.~Simonovits, The history of degenerate (bipartite)
+extremal graph problems, in \emph{Erd\H os Centennial},
+Bolyai Soc. Math. Stud. \textbf{25} (2013), 169--264.
+\printdoi{10.1007/978-3-642-39286-3_7}. Preprint \arxiv{1306.5167}.
+
+\bibitem[KST]{KST}
+T.~Kővári, V.~T.~Sós and P.~Turán, On a problem of K.~Zarankiewicz,
+\emph{Colloq. Math.} \textbf{3} (1954), 50--57.
+\printdoi{10.4064/cm-3-1-50-57}.
+
+\bibitem[L]{L}
+I.~Livinsky, A construction for bipartite Turán numbers,
+preprint (2021). \arxiv{2101.06726}.
+
+\bibitem[N]{N}
+V.~Nikiforov, A contribution to the Zarankiewicz problem,
+\emph{Linear Algebra Appl.} \textbf{432} (2010), 1405--1411.
+\printdoi{10.1016/j.laa.2009.10.040}. Preprint \arxiv{0903.5350}.
+
+\end{thebibliography}
+\end{document}
